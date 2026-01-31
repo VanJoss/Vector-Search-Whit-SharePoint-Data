@@ -1,0 +1,137 @@
+{
+  "info": {
+    "name": "Vector Search Backend",
+    "description": "Test collection for SharePoint → Embeddings → Azure Search backend",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/",
+          "host": ["{{baseUrl}}"],
+          "path": [""]
+        }
+      }
+    },
+    {
+      "name": "SharePoint - Get Site ID",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sharepoint/siteId?siteName={{siteName}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sharepoint", "siteId"],
+          "query": [
+            {
+              "key": "siteName",
+              "value": "{{siteName}}"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "SharePoint - List Documents",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sharepoint/documents/{{siteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sharepoint", "documents", "{{siteId}}"]
+        }
+      }
+    },
+    {
+      "name": "SharePoint - List Pages",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sharepoint/pages/{{siteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sharepoint", "pages", "{{siteId}}"]
+        }
+      }
+    },
+    {
+      "name": "SharePoint - List Lists",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/sharepoint/lists/{{siteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sharepoint", "lists", "{{siteId}}"]
+        }
+      }
+    },
+    {
+      "name": "SharePoint - Ingest & Vectorize",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/sharepoint/ingest/{{siteId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "sharepoint", "ingest", "{{siteId}}"]
+        }
+      },
+      "description": "⚠️ This endpoint downloads all documents and pages, normalizes, chunks, generates embeddings, and indexes them in Azure Search. Can take several minutes."
+    },
+    {
+      "name": "Search - Query",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"q\": \"{{searchQuery}}\",\n  \"top\": 5\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/search/query",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "search", "query"]
+        }
+      },
+      "description": "Search indexed documents with a text query"
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "siteName",
+      "value": "Your SharePoint Site Name",
+      "type": "string"
+    },
+    {
+      "key": "siteId",
+      "value": "your-site-id-here",
+      "type": "string"
+    },
+    {
+      "key": "searchQuery",
+      "value": "search term",
+      "type": "string"
+    }
+  ]
+}
